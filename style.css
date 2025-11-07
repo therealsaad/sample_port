@@ -1,0 +1,214 @@
+/* ========== Global Reset ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+  background: linear-gradient(120deg, #0f0c29, #302b63, #24243e);
+  background-size: 300% 300%;
+  animation: gradientBG 10s ease infinite;
+  color: white;
+}
+
+/* ========== Animated Background ========== */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ========== Navbar ========== */
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  animation: navSlide 0.8s ease forwards;
+  transform: translateY(-100%);
+}
+
+@keyframes navSlide {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.logo marquee {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #facc15;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links li {
+  position: relative;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(to right, #f472b6, #9333ea, #f59e0b);
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: #e879f9;
+  text-shadow: 0 0 5px #f472b6, 0 0 10px #9333ea;
+}
+
+#themeToggle {
+  font-size: 1.2rem;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: white;
+  transition: transform 0.3s ease;
+}
+
+#themeToggle:hover {
+  transform: scale(1.2);
+  color: #facc15;
+}
+
+/* ========== Features Section lalalaa ========== */
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 4rem 2rem;
+}
+
+/* ========== Cards charo ========== */
+.card {
+  position: relative;
+  width: 200px;
+  height: 130px;
+  padding: 1.5rem;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(8px);
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: floatCard 4s ease-in-out infinite alternate;
+}
+
+/* Scroll Animation */
+.card.show {
+  animation: fadeInUp 0.8s forwards, floatCard 4s ease-in-out infinite alternate;
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Hover Effects */
+.card:hover {
+  transform: scale(1.05) rotateX(5deg) rotateY(5deg);
+  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.15);
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  transform: rotate(30deg);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.card:hover::after {
+  opacity: 1;
+  animation: shine 1s ease infinite;
+}
+
+@keyframes shine {
+  0% { transform: rotate(30deg) translateX(-100%); }
+  100% { transform: rotate(30deg) translateX(100%); }
+}
+
+/* ========== Light Mode Support ========== */
+body.light {
+  background: #f3f4f6;
+  color: #111;
+}
+
+body.light .navbar {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.light .nav-links a {
+  color: #111;
+}
+
+body.light .nav-links a:hover {
+  color: #7c3aed;
+  text-shadow: 0 0 5px #a78bfa, 0 0 10px #ddd;
+}
+
+body.light .nav-links a::after {
+  background: linear-gradient(to right, #a78bfa, #facc15, #f472b6);
+}
+
+body.light .card {
+  background: rgba(0,0,0,0.05);
+  color: #111;
+  border-color: rgba(0,0,0,0.1);
+}
+
+body.light .card:hover {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
